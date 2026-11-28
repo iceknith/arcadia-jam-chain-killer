@@ -42,7 +42,7 @@ animations = [{
 size = Vector3(3.3552125, 4.974121, 3.295459)
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_05ac0"]
-radius = 4.889507
+radius = 3.148957
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2ayys"]
 radius = 100.0

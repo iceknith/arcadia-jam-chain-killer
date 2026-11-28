@@ -34,7 +34,7 @@ class ScoreInstance:
 		self.enemies_killed = enemies_killed
 
 var scores: Array[ScoreInstance] = [
-	ScoreInstance.new('O+', 0, 0, 80, 5),
+	ScoreInstance.new('O+', 0, 0, 75, 5),
 	ScoreInstance.new('SSS', 10, 0, 90, 5),
 	ScoreInstance.new('SSS', 10, 0, 90, 5),
 	ScoreInstance.new('S', 10, 0, 180, 20),
