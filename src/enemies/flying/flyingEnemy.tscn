@@ -24,11 +24,11 @@ animations = [{
 "speed": 5.0
 }]
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_bwiv2"]
-size = Vector3(1.4855244, 1.2118347, 1.4942383)
+[sub_resource type="SphereShape3D" id="SphereShape3D_dunvs"]
+radius = 0.36491227
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_pxtsr"]
-size = Vector3(1.0867157, 0.816864, 1.2402344)
+[sub_resource type="SphereShape3D" id="SphereShape3D_8r4yh"]
+radius = 1.3164799
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_wu8kj"]
 radius = 15.0
@@ -59,12 +59,12 @@ collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=618824604]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.017823696, 0.6741424, 0.0067870617)
-shape = SubResource("BoxShape3D_bwiv2")
+shape = SubResource("SphereShape3D_dunvs")
 debug_color = Color(1, 0.60038817, 0.70000815, 0.42000002)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1989821314]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0178833, 0.66334534, 0.020507813)
-shape = SubResource("BoxShape3D_pxtsr")
+shape = SubResource("SphereShape3D_8r4yh")
 
 [node name="DetectionRange" type="Area3D" parent="." unique_id=1877718845]
 collision_layer = 0
@@ -77,6 +77,8 @@ debug_color = Color(0, 0.735357, 0, 0.42000002)
 [node name="DamageStreamPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1999203984]
 stream = ExtResource("5_3rkhm")
 volume_db = 6.0
+bus = &"SFX"
 
 [node name="AmbiantSound" type="AudioStreamPlayer3D" parent="." unique_id=198110128]
 stream = ExtResource("6_022jg")
+bus = &"SFX"

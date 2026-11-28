@@ -33,3 +33,4 @@ shape = SubResource("CapsuleShape3D_wu8kj")
 [node name="DamageStreamPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1735783395]
 stream = ExtResource("3_wwqn6")
 volume_db = 6.0
+bus = &"SFX"

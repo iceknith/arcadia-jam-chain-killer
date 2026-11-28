@@ -106,9 +106,15 @@ shader_parameter/noise = SubResource("NoiseTexture2D_l271a")
 
 [node name="Player" type="CharacterBody3D" unique_id=256785396]
 collision_layer = 2
+floor_max_angle = 0.87266463
 script = ExtResource("1_4anbu")
+Y_VELOCITY_BUFFERED_LERP_FORCE = 5.0
+DASH_ACCELERATION_DURATION = 0.3
+DASH_DECELERATION_DIRATION = 5.0
 FOV_SPEED_MULT = 3.0
+DAMAGE_ANIM_DURATION = 1.0
 GRAB_DISTANCE = 20.0
+GRAB_RELEASE_DISTANCE = 1.5
 MOB_HEAL = 1
 SHOOT_MAX_DISTANCE = 35.0
 MAX_HEALTH = 20.0
@@ -193,34 +199,41 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 stream = ExtResource("3_l271a")
 autoplay = true
+bus = &"SFX"
 
 [node name="WalkingSoundPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1299566540]
 unique_name_in_owner = true
 stream = ExtResource("3_x42xx")
 volume_db = -5.0
+bus = &"SFX"
 
 [node name="DamageSoundPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1846262775]
 unique_name_in_owner = true
 stream = ExtResource("4_l271a")
 volume_db = 7.0
+bus = &"SFX"
 
 [node name="RespawnSoundPlayer" type="AudioStreamPlayer3D" parent="." unique_id=60394314]
 unique_name_in_owner = true
 stream = ExtResource("6_8ydov")
 volume_db = 7.0
+bus = &"SFX"
 
 [node name="ChainPullSoundPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1553008689]
 unique_name_in_owner = true
 stream = ExtResource("5_8ydov")
+bus = &"SFX"
 
 [node name="ChainImpact" type="AudioStreamPlayer3D" parent="." unique_id=1374664611]
 unique_name_in_owner = true
 stream = ExtResource("7_cwolq")
 volume_db = -39.0
+bus = &"SFX"
 
 [node name="ChainLaunch" type="AudioStreamPlayer3D" parent="." unique_id=662037848]
 unique_name_in_owner = true
 stream = ExtResource("9_l271a")
+bus = &"SFX"
 
 [node name="ChromaticAberation" type="CanvasLayer" parent="." unique_id=1632491452]
 layer = 10

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b3v55lv3j73yp"
-path="res://.godot/imported/arcadia-jam-chain-killer.apple-touch-icon.png-02d92f8696f393d63708003c45906777.ctex"
+uid="uid://brr62xwt7tmyv"
+path="res://.godot/imported/index.apple-touch-icon.png-aebfb1e41ce4a993e231d731c37e24be.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://export/web/arcadia-jam-chain-killer.apple-touch-icon.png"
-dest_files=["res://.godot/imported/arcadia-jam-chain-killer.apple-touch-icon.png-02d92f8696f393d63708003c45906777.ctex"]
+source_file="res://export/web/index.apple-touch-icon.png"
+dest_files=["res://.godot/imported/index.apple-touch-icon.png-aebfb1e41ce4a993e231d731c37e24be.ctex"]
 
 [params]
 

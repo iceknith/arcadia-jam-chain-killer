@@ -96,19 +96,53 @@ horizontal_alignment = 1
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer" unique_id=143221416]
 layout_mode = 2
 
-[node name="Label2" type="Label" parent="VBoxContainer" unique_id=609582620]
+[node name="VScrollBar" type="ScrollContainer" parent="VBoxContainer" unique_id=1453262586]
 layout_mode = 2
-text = "Sensitivity"
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/VScrollBar" unique_id=36407993]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label2" type="Label" parent="VBoxContainer/VScrollBar/VBoxContainer" unique_id=609582620]
+layout_mode = 2
+text = "Mouse Sensitivity"
 label_settings = SubResource("LabelSettings_3vg6x")
 horizontal_alignment = 1
 
-[node name="SensitivitySlider" type="HSlider" parent="VBoxContainer" unique_id=2011841145]
+[node name="SensitivitySlider" type="HSlider" parent="VBoxContainer/VScrollBar/VBoxContainer" unique_id=238231705]
 unique_name_in_owner = true
 layout_mode = 2
 min_value = 2.0
 max_value = 8.0
 step = 0.1
 value = 5.0
+
+[node name="Label3" type="Label" parent="VBoxContainer/VScrollBar/VBoxContainer" unique_id=549193094]
+layout_mode = 2
+text = "Music Volume"
+label_settings = SubResource("LabelSettings_3vg6x")
+horizontal_alignment = 1
+
+[node name="MusicSlider" type="HSlider" parent="VBoxContainer/VScrollBar/VBoxContainer" unique_id=2011841145]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = -20.0
+max_value = 20.0
+step = 0.25
+
+[node name="Label4" type="Label" parent="VBoxContainer/VScrollBar/VBoxContainer" unique_id=1194929061]
+layout_mode = 2
+text = "SFX Volume"
+label_settings = SubResource("LabelSettings_3vg6x")
+horizontal_alignment = 1
+
+[node name="SFXSlider" type="HSlider" parent="VBoxContainer/VScrollBar/VBoxContainer" unique_id=571151005]
+unique_name_in_owner = true
+layout_mode = 2
+min_value = -20.0
+max_value = 20.0
+step = 0.25
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=1141476967]
 layout_mode = 1
@@ -149,7 +183,9 @@ theme_override_font_sizes/font_size = 10
 text = "Exit
 "
 
-[connection signal="value_changed" from="VBoxContainer/SensitivitySlider" to="." method="_on_sensitivity_changed"]
+[connection signal="value_changed" from="VBoxContainer/VScrollBar/VBoxContainer/SensitivitySlider" to="." method="_on_sensitivity_changed"]
+[connection signal="value_changed" from="VBoxContainer/VScrollBar/VBoxContainer/MusicSlider" to="." method="_on_music_volume_changed"]
+[connection signal="value_changed" from="VBoxContainer/VScrollBar/VBoxContainer/SFXSlider" to="." method="_on_sfx_volume_changed"]
 [connection signal="button_down" from="VBoxContainer2/Continue" to="." method="_on_continue"]
 [connection signal="button_down" from="VBoxContainer2/HBoxContainer/Restart" to="." method="_on_restart"]
 [connection signal="pressed" from="VBoxContainer2/HBoxContainer/Exit" to="." method="_on_exit"]

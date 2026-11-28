@@ -207,7 +207,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 73.59329, 0, -74.11302)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26010132, 0, -74.11302)
 
 [node name="Boss" parent="." unique_id=11309565 node_paths=PackedStringArray("pillar_spawn_locations") instance=ExtResource("3_36ipd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.021194, -309.63312, 217.0471)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64.021194, -307.55615, 217.0471)
 pillar_spawn_locations = [NodePath("../BossSpawnMarkers/Marker3D"), NodePath("../BossSpawnMarkers/Marker3D2"), NodePath("../BossSpawnMarkers/Marker3D3"), NodePath("../BossSpawnMarkers/Marker3D4")]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1370491774]
@@ -341,13 +341,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 57.03246, 14.456461, -12.0203
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.860783, 16.623426, -24.716211)
 
 [node name="EyeEnemy" parent="Enemy/Room" unique_id=376260000 instance=ExtResource("7_jvefd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.426706, 12.536561, -6.142382)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.426706, 12.536561, -5.9971275)
 
 [node name="EyeEnemy4" parent="Enemy/Room" unique_id=883535925 instance=ExtResource("7_jvefd")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 61.11273, 6.370514, 10.000279)
-
-[node name="EyeEnemy3" parent="Enemy/Room" unique_id=1540219453 instance=ExtResource("7_jvefd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.426706, 12.536561, -6.142382)
 
 [node name="BatEnemy" parent="Enemy/Room" unique_id=441888641 instance=ExtResource("8_53egh")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 34.186268, 37.85019, 0.22700214)

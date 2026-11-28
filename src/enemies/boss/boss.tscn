@@ -39,10 +39,10 @@ animations = [{
 }]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_d0l2c"]
-size = Vector3(5.3, 6, 5.3)
+size = Vector3(3.3552125, 4.974121, 3.295459)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_y0qss"]
-size = Vector3(5, 6, 5)
+[sub_resource type="SphereShape3D" id="SphereShape3D_05ac0"]
+radius = 4.889507
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_2ayys"]
 radius = 100.0
@@ -120,7 +120,7 @@ texture = SubResource("AtlasTexture_674wf")
 metadata/_edit_lock_ = true
 
 [node name="Sprite3D" type="AnimatedSprite3D" parent="." unique_id=1102033929]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.2177994, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6738324, 0)
 pixel_size = 0.05
 billboard = 2
 texture_filter = 0
@@ -181,17 +181,18 @@ alpha_cut = 1
 texture = ExtResource("5_2ayys")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=4248301]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -2.543967, 0)
 collision_layer = 0
 collision_mask = 2
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=358301267]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.004876733, 3.5129395, 0.20388186)
 shape = SubResource("BoxShape3D_d0l2c")
 debug_color = Color(1, 0.60038817, 0.70000815, 0.42000002)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1503538721]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 0)
-shape = SubResource("BoxShape3D_y0qss")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.456033, 0)
+shape = SubResource("SphereShape3D_05ac0")
 
 [node name="DetectionRange" type="Area3D" parent="." unique_id=1350909670]
 collision_layer = 0
@@ -202,7 +203,7 @@ shape = SubResource("SphereShape3D_2ayys")
 debug_color = Color(0, 0.735357, 0, 0.42000002)
 
 [node name="LaserSpawnPoint" type="Marker3D" parent="." unique_id=2023917266]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.0534983, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.50953126, 0)
 
 [node name="AttackTimer" type="Timer" parent="." unique_id=270046674]
 wait_time = 10.0
@@ -214,7 +215,7 @@ one_shot = true
 
 [node name="Shield" type="MeshInstance3D" parent="." unique_id=1186347424]
 unique_name_in_owner = true
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.605, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.061033, 0)
 transparency = 0.5
 mesh = SubResource("SphereMesh_wu8kj")
 
@@ -230,9 +231,11 @@ disabled = true
 [node name="DamageStreamPlayer" type="AudioStreamPlayer3D" parent="." unique_id=189929746]
 stream = ExtResource("6_uhpws")
 volume_db = 6.0
+bus = &"SFX"
 
 [node name="ShootStreamPlayer" type="AudioStreamPlayer3D" parent="." unique_id=1066048889]
 stream = ExtResource("7_e3apt")
 attenuation_model = 2
 volume_db = 20.0
 pitch_scale = 0.6
+bus = &"SFX"

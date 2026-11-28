@@ -22,14 +22,18 @@ layer = 10000
 stream = ExtResource("4_rlaii")
 volume_db = 15.0
 autoplay = true
+bus = &"Music"
 
 [node name="BossEntrance" type="AudioStreamPlayer" parent="." unique_id=1363663280]
 stream = ExtResource("5_rlaii")
 volume_db = 10.0
+bus = &"Music"
 
 [node name="BossFight" type="AudioStreamPlayer" parent="." unique_id=2004225857]
 stream = ExtResource("4_fyndt")
 volume_db = 5.0
+bus = &"Music"
 
 [node name="BossDying" type="AudioStreamPlayer" parent="." unique_id=1534222424]
 stream = ExtResource("5_kmhfv")
+bus = &"Music"
