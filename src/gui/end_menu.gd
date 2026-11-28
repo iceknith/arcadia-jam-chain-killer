@@ -7,9 +7,28 @@ var enemies_killed:int = 0
 var deaths:int = 0
 var time:float = 0
 
+var scoreIndx: int = 0
+
 func _ready() -> void:
-	%Score.text = Globals.score()
+	%NextGradeContainer.modulate = Color.TRANSPARENT
+	set_score()
 	animate()
+
+func set_score() -> void:
+	scoreIndx = Globals.score()
+	
+	%Score.text = Globals.scores[scoreIndx].name
+	if scoreIndx != 0:
+		var scoreInstance := Globals.scores[scoreIndx - 1]
+		%NextScore.text = scoreInstance.name
+		if (scoreInstance.damage_taken >= 0): %NextDamageTaken.text = str(scoreInstance.damage_taken)
+		else: %NextDamageTaken.modulate = Color.TRANSPARENT
+		if (scoreInstance.enemies_killed >= 0): %NextEnemiesKilled.text = str(scoreInstance.enemies_killed)
+		else: %NextEnemiesKilled.modulate = Color.TRANSPARENT
+		if (scoreInstance.death >= 0): %NextDeaths.text = str(scoreInstance.death)
+		else: %NextDeaths.modulate = Color.TRANSPARENT
+		if (scoreInstance.time >= 0): %NextTime.text = str(scoreInstance.time)
+		else: %NextTime.modulate = Color.TRANSPARENT
 
 func animate() -> void:
 	var tween = create_tween()
@@ -28,6 +47,7 @@ func animate() -> void:
 	
 	tween.tween_property(%Score, 'modulate', Color.WHITE, animation_duration * 2)
 	tween.parallel().tween_property(%ButtonContainer, 'modulate', Color.WHITE, animation_duration * 2)
+	tween.parallel().tween_property(%NextGradeContainer, 'modulate', Color(1, 1, 1, 0.9), animation_duration * 2)
 
 func _process(delta: float) -> void:
 	%DamageTaken.text = str(damage_taken)

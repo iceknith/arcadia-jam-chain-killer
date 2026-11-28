@@ -10,11 +10,13 @@ extends CharacterBody3D
 @export var AIR_ACCELERATION: float = 5
 @export var JUMP_ACCELERATION_MULT: float = 1.3
 @export var SPEED_CHANGE_ACCELERATION: float = 1
+@export var Y_VELOCITY_BUFFERED_LERP_FORCE: float = 10
 
 @export_group('Dash')
 @export var DASH_ACCELERATION_DURATION:float = 0.2
 @export var DASH_DECELERATION_DIRATION:float = 3
-@export var DASH_PEAK_SPEED:float = 12
+@export var DASH_PEAK_SPEED_ADD:float = 3.5
+@export var DASH_Y_VELOCITY_CONVERT_MULT:float = 2.5
 
 @export_group('Visuals')
 @export var MIN_FOV:float = 75
@@ -59,6 +61,7 @@ var direction: Vector3
 var movement_tween: Tween
 
 var damage_animation_force:float
+var y_velocity_buffered:float
 
 var is_dashing := false
 var is_death_anim := false
@@ -92,8 +95,9 @@ func _process(delta: float) -> void:
 	%Camera.fov = min(lerp(%Camera.fov, MIN_FOV + velocity_speed * FOV_SPEED_MULT, 5 * delta), MAX_FOV)
 	%InAirSoundPlayer.volume_db = AIR_MIN_VOLUME + velocity_speed * AIR_VOLUME_SPEED_SCALE
 	
-	damage_animation_force = lerp(damage_animation_force, 0.0, delta * AIR_VOLUME_SPEED_SCALE)
+	damage_animation_force = lerp(damage_animation_force, 0.0, delta * DAMAGE_ANIM_DURATION)
 	(%DamageShader.material as ShaderMaterial).set_shader_parameter('force', damage_animation_force)
+	(AudioServer.get_bus_effect(0, 0) as AudioEffectDistortion).drive = sqrt(damage_animation_force)
 	
 	Globals.time += delta
 	
@@ -128,13 +132,18 @@ func stop_coyote_time() -> void:
 	%CoyoteTimer.stop()
 
 func dash_handler() -> void:
-	if can_jump() && Input.is_action_just_pressed("dash") && %DashCooldown.is_stopped():
+	if can_jump() && Input.is_action_pressed("dash") && !is_dashing && %DashCooldown.is_stopped():
 		%CameraAnimator.play("dash_crouch")
 		is_dashing = true
 		if movement_tween: movement_tween.kill()
 		movement_tween = create_tween()
 		movement_tween.set_trans(Tween.TRANS_CIRC).set_ease(Tween.EASE_OUT)
-		movement_tween.tween_property(self, 'current_speed', DASH_PEAK_SPEED, DASH_ACCELERATION_DURATION)
+		movement_tween.tween_property(
+			self,
+			'current_speed',
+			current_speed + sqrt(abs(y_velocity_buffered)) * DASH_Y_VELOCITY_CONVERT_MULT + DASH_PEAK_SPEED_ADD,
+			DASH_ACCELERATION_DURATION
+		)
 		movement_tween.tween_property(self, 'current_speed', 0, DASH_DECELERATION_DIRATION)
 	
 	if is_dashing && Input.is_action_just_released("dash"):
@@ -194,8 +203,10 @@ func ungrab(force_release:bool):
 	%ChainPullSoundPlayer.stop()
 	is_in_grab = false
 	direction = Vector3.ZERO
+	if force_release:
+		velocity.y = max(JUMP_FORCE * 1.5 * velocity.normalized().dot(Vector3.UP), velocity.y)
 	if velocity.y > JUMP_FORCE * 1.5:
-		velocity.y = JUMP_FORCE * 1.5
+		velocity.y = JUMP_FORCE * 1.5 + sqrt(velocity.y - (JUMP_FORCE * 1.5)) / (1.35 if force_release else 1.0)
 	movement_tween.kill()
 	
 	%PlayerUi.on_ungrab()
@@ -302,21 +313,30 @@ func movement_handler(delta:float) -> void :
 		
 		if is_on_floor() && direction.length_squared() >= 0.01 && !%WalkingSoundPlayer.playing:
 			%WalkingSoundPlayer.play(randf_range(0, %WalkingSoundPlayer.stream.get_length()))
-			%CameraAnimator.play("walking")
+			if !is_dashing:
+				%CameraAnimator.play("walking")
 		elif (!is_on_floor() || direction.length_squared() < 0.01) && %WalkingSoundPlayer.playing:
 			%WalkingSoundPlayer.stop()
 			%CameraAnimator.play("RESET")
 	
+	y_velocity_buffered = lerp(y_velocity_buffered, velocity.y, delta * Y_VELOCITY_BUFFERED_LERP_FORCE)
+
 	move_and_slide()
 
 ### React FUNCS ###
 
 func damage(dealt_damage:float, source:Vector3 = Vector3.ZERO) -> void:
 	if !can_take_damage(): return
+	Globals.damage_taken += dealt_damage
 	
+	_damage(dealt_damage, source)
+
+func fall_out_of_bound() -> void:
+	_damage(health)
+
+func _damage(dealt_damage:float, source:Vector3 = Vector3.ZERO) -> void:
 	damage_animation_force = 1.0
 	health -= dealt_damage
-	Globals.damage_taken += dealt_damage
 	%DamageSoundPlayer.play()
 	
 	if health <= 0:

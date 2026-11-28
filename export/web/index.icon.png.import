@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0yra3lgobs0w"
-path="res://.godot/imported/arcadia-jam-chain-killer.png-fbe3bc86d54ad1ad0909608e076dfef9.ctex"
+uid="uid://dhn3a3s5mx0jp"
+path="res://.godot/imported/index.icon.png-71c9d3338695ba24c45c706011eaad77.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://export/web/arcadia-jam-chain-killer.png"
-dest_files=["res://.godot/imported/arcadia-jam-chain-killer.png-fbe3bc86d54ad1ad0909608e076dfef9.ctex"]
+source_file="res://export/web/index.icon.png"
+dest_files=["res://.godot/imported/index.icon.png-71c9d3338695ba24c45c706011eaad77.ctex"]
 
 [params]
 

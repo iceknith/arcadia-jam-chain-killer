@@ -67,6 +67,20 @@ font_size = 24
 
 [sub_resource type="LabelSettings" id="LabelSettings_lj24u"]
 font_size = 32
+font_color = Color(1, 0.654902, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_h3yu1"]
+line_spacing = -5.0
+font_size = 12
+font_color = Color(0.80784315, 0.4745098, 0.46666667, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_haknj"]
+font_size = 14
+font_color = Color(0.80784315, 0.4745098, 0.46666667, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_b3xg4"]
+font_size = 32
+font_color = Color(0.80784315, 0.4745098, 0.46666667, 1)
 
 [node name="EndMenu" type="Control" unique_id=1410725969]
 layout_mode = 3
@@ -238,8 +252,82 @@ text = "Exit
 
 [node name="HSeparator3" type="HSeparator" parent="VBoxContainer" unique_id=360746754]
 layout_mode = 2
+size_flags_horizontal = 8
 size_flags_vertical = 2
 theme_override_constants/separation = 6
+metadata/_edit_lock_ = true
+
+[node name="NextGradeContainer" type="VBoxContainer" parent="." unique_id=502196620]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -78.0
+offset_top = 17.0
+offset_right = -42.0
+offset_bottom = 228.0
+grow_horizontal = 0
+
+[node name="NextGrade" type="Label" parent="NextGradeContainer" unique_id=1995890019]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "Next
+Grade"
+label_settings = SubResource("LabelSettings_h3yu1")
+horizontal_alignment = 2
+vertical_alignment = 1
+metadata/_edit_lock_ = true
+
+[node name="NextDamageTaken" type="Label" parent="NextGradeContainer" unique_id=2036333974]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+text = "000"
+label_settings = SubResource("LabelSettings_haknj")
+horizontal_alignment = 2
+metadata/_edit_lock_ = true
+
+[node name="NextEnemiesKilled" type="Label" parent="NextGradeContainer" unique_id=1089162493]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+text = "000"
+label_settings = SubResource("LabelSettings_haknj")
+horizontal_alignment = 2
+metadata/_edit_lock_ = true
+
+[node name="NextDeaths" type="Label" parent="NextGradeContainer" unique_id=420294584]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+text = "000"
+label_settings = SubResource("LabelSettings_haknj")
+horizontal_alignment = 2
+metadata/_edit_lock_ = true
+
+[node name="NextTime" type="Label" parent="NextGradeContainer" unique_id=103002450]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 10
+text = "000"
+label_settings = SubResource("LabelSettings_haknj")
+horizontal_alignment = 2
+metadata/_edit_lock_ = true
+
+[node name="HSeparator" type="HSeparator" parent="NextGradeContainer" unique_id=1645668879]
+layout_mode = 2
+theme_override_constants/separation = 16
+theme_override_styles/separator = SubResource("StyleBoxFlat_3vg6x")
+metadata/_edit_lock_ = true
+
+[node name="NextScore" type="Label" parent="NextGradeContainer" unique_id=263454387]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "F"
+label_settings = SubResource("LabelSettings_b3xg4")
+horizontal_alignment = 2
 metadata/_edit_lock_ = true
 
 [connection signal="pressed" from="VBoxContainer/ButtonContainer/Restart" to="." method="_on_restart"]

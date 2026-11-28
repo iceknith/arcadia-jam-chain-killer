@@ -13,9 +13,9 @@ const attacks = [
 	]
 ]
 const PHASES_COUNT = 2
-const laser_beam_scene = preload('res://src/enemies/boss/laser_beam.tscn')
-const boss_bullet_scene = preload('res://src/enemies/boss/boss_bullet.tscn')
-const pillar_scene = preload('res://src/enemies/boss/pillar.tscn')
+var laser_beam_scene = preload('res://src/enemies/boss/laser_beam.tscn')
+var boss_bullet_scene = preload('res://src/enemies/boss/boss_bullet.tscn')
+var pillar_scene = preload('res://src/enemies/boss/pillar.tscn')
 
 @export var ATTACK_HEIGHT:float = 10
 @export var ATTACK_TRANSITION_TIME:float = 5

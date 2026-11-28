@@ -17,23 +17,47 @@ var damage_taken:float = 0
 var death:float = 0
 var time:float = 0
 
-func score() -> String:
-	if (_is_SSS_score()):
-		return 'SSS'
-	if (_is_S_score()):
-		return 'S'
-	elif (_is_A_score()):
-		return 'A'
-	elif (_is_B_score()):
-		return 'B'
-	elif (_is_C_score()):
-		return 'C'
-	elif (_is_D_score()):
-		return 'D'
-	elif (_is_E_score()):
-		return 'E'
-	else:
-		return 'F'
+### Score Helper ###
+
+class ScoreInstance:
+	var name: String
+	var damage_taken: int
+	var death: int
+	var time: int
+	var enemies_killed: int
+	
+	func _init(name: String, damage_taken: int, death: int, time: int, enemies_killed : int) -> void:
+		self.name = name
+		self.damage_taken = damage_taken
+		self.death = death
+		self.time = time
+		self.enemies_killed = enemies_killed
+
+var scores: Array[ScoreInstance] = [
+	ScoreInstance.new('O+', 0, 0, 80, 5),
+	ScoreInstance.new('SSS', 10, 0, 90, 5),
+	ScoreInstance.new('SSS', 10, 0, 90, 5),
+	ScoreInstance.new('S', 10, 0, 180, 20),
+	ScoreInstance.new('A', 50, 1, 300, 16),
+	ScoreInstance.new('B', 200, 3, 480, 10),
+	ScoreInstance.new('C', 500, 7, 660, 5),
+	ScoreInstance.new('D', 1000, 15, 860, 0),
+	ScoreInstance.new('E', 2000, 20, 1200, 0),
+	ScoreInstance.new('F', -1, -1, -1, 0),
+]
+
+
+func score() -> int:
+	for i in scores.size():
+		if validate_score(scores[i]):
+			return i
+	return scores.size()
+
+func validate_score(scoreInstance:ScoreInstance) -> bool:
+	return (damage_taken < scoreInstance.damage_taken || scoreInstance.damage_taken < 0) &&\
+		(death <= scoreInstance.death || scoreInstance.death < 0) &&\
+		(time <= scoreInstance.time || scoreInstance.time < 0) &&\
+		enemies_killed >= scoreInstance.enemies_killed
 
 func _is_SSS_score() -> bool:
 	return damage_taken < 10 && death <= 0 && time <= 90 && enemies_killed >= 5

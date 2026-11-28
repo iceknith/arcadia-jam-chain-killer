@@ -19,4 +19,4 @@ func _ready() -> void:
 func _on_body_entered(body:Node3D):
 	var player := body as Player
 	if player:
-		player.damage(10000000000000, Vector3.ZERO)
+		player.fall_out_of_bound()
