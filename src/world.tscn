@@ -224,13 +224,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.013801575, 0, -0.0037622452
 [node name="KillZone" type="Node3D" parent="." unique_id=482265870]
 
 [node name="Killzone" type="FogVolume" parent="KillZone" unique_id=710291583]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.718132, -12.45705, 70.886765)
-size = Vector3(45, 25, 171.12598)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.718132, -12.45705, 92.720505)
+size = Vector3(45, 25, 127.458496)
 material = SubResource("FogMaterial_wu8kj")
 script = ExtResource("3_0qwtu")
 metadata/_custom_type_script = "uid://c66w4lyiampg2"
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="KillZone/Killzone" unique_id=1715627056]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.74688286, 0, 0, 0)
 mesh = SubResource("PlaneMesh_wu8kj")
 
 [node name="Killzone2" type="FogVolume" parent="KillZone" unique_id=1534634933]
@@ -281,6 +282,17 @@ metadata/_custom_type_script = "uid://c66w4lyiampg2"
 [node name="MeshInstance3D" type="MeshInstance3D" parent="KillZone/Killzone5" unique_id=1192065028]
 mesh = SubResource("PlaneMesh_c3rv8")
 
+[node name="Killzone13" type="FogVolume" parent="KillZone" unique_id=93850003]
+transform = Transform3D(1, 0, 0, 0, 0.5244442, 0, 0, 0, 1, 47.08294, -26.877014, -1.038332)
+size = Vector3(34.388226, 47.045113, 26.732204)
+material = SubResource("FogMaterial_wu8kj")
+script = ExtResource("3_0qwtu")
+metadata/_custom_type_script = "uid://c66w4lyiampg2"
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="KillZone/Killzone13" unique_id=1740377554]
+transform = Transform3D(0.23108453, 0, 0, 0, 0.23108453, 0, 0, 0, 0.23108453, 0, 0, 0)
+mesh = SubResource("PlaneMesh_c3rv8")
+
 [node name="Killzone8" type="FogVolume" parent="KillZone" unique_id=1398391471]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.009182, 57.14535, 2.073143)
 size = Vector3(57.579918, 16.171381, 47.350845)
@@ -296,8 +308,8 @@ script = ExtResource("3_0qwtu")
 metadata/_custom_type_script = "uid://c66w4lyiampg2"
 
 [node name="Killzone10" type="FogVolume" parent="KillZone" unique_id=1466859503]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.898693, -25.772053, -40.801346)
-size = Vector3(33.063976, 12.72851, 32.55368)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.898693, -20.516245, -40.801346)
+size = Vector3(33.063976, 19.163204, 32.55368)
 material = SubResource("FogMaterial_wu8kj")
 script = ExtResource("3_0qwtu")
 metadata/_custom_type_script = "uid://c66w4lyiampg2"
