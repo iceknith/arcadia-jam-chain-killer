@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://ct4ij8w7ahg0g"
 path.s3tc="res://.godot/imported/crystal.png-b5678b3bfb10cb866c077a5b7d7e3e30.s3tc.ctex"
+path.etc2="res://.godot/imported/crystal.png-b5678b3bfb10cb866c077a5b7d7e3e30.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/enemy/crystal.png"
-dest_files=["res://.godot/imported/crystal.png-b5678b3bfb10cb866c077a5b7d7e3e30.s3tc.ctex"]
+dest_files=["res://.godot/imported/crystal.png-b5678b3bfb10cb866c077a5b7d7e3e30.s3tc.ctex", "res://.godot/imported/crystal.png-b5678b3bfb10cb866c077a5b7d7e3e30.etc2.ctex"]
 
 [params]
 

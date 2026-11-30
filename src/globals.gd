@@ -36,7 +36,6 @@ class ScoreInstance:
 var scores: Array[ScoreInstance] = [
 	ScoreInstance.new('O+', 0, 0, 75, 5),
 	ScoreInstance.new('SSS', 10, 0, 90, 5),
-	ScoreInstance.new('SSS', 10, 0, 90, 5),
 	ScoreInstance.new('S', 10, 0, 180, 20),
 	ScoreInstance.new('A', 50, 1, 300, 16),
 	ScoreInstance.new('B', 200, 3, 480, 10),
@@ -46,7 +45,6 @@ var scores: Array[ScoreInstance] = [
 	ScoreInstance.new('F', -1, -1, -1, 0),
 ]
 
-
 func score() -> int:
 	for i in scores.size():
 		if validate_score(scores[i]):
@@ -54,9 +52,9 @@ func score() -> int:
 	return scores.size()
 
 func validate_score(scoreInstance:ScoreInstance) -> bool:
-	return (damage_taken < scoreInstance.damage_taken || scoreInstance.damage_taken < 0) &&\
+	return (int(damage_taken) < scoreInstance.damage_taken || scoreInstance.damage_taken < 0) &&\
 		(death <= scoreInstance.death || scoreInstance.death < 0) &&\
-		(time <= scoreInstance.time || scoreInstance.time < 0) &&\
+		(int(time)<= scoreInstance.time || scoreInstance.time < 0) &&\
 		enemies_killed >= scoreInstance.enemies_killed
 
 func _is_SSS_score() -> bool:

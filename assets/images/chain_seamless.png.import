@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1gjw4ybu18fb"
 path.s3tc="res://.godot/imported/chain_seamless.png-7ce97db90413ea7ac52e32b5e7e64c0b.s3tc.ctex"
+path.etc2="res://.godot/imported/chain_seamless.png-7ce97db90413ea7ac52e32b5e7e64c0b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/chain_seamless.png"
-dest_files=["res://.godot/imported/chain_seamless.png-7ce97db90413ea7ac52e32b5e7e64c0b.s3tc.ctex"]
+dest_files=["res://.godot/imported/chain_seamless.png-7ce97db90413ea7ac52e32b5e7e64c0b.s3tc.ctex", "res://.godot/imported/chain_seamless.png-7ce97db90413ea7ac52e32b5e7e64c0b.etc2.ctex"]
 
 [params]
 

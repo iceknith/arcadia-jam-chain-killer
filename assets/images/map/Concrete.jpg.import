@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvtc1udbvhpor"
 path.s3tc="res://.godot/imported/Concrete.jpg-4c3b1ab108ce8e3f98d265482c5e1eee.s3tc.ctex"
+path.etc2="res://.godot/imported/Concrete.jpg-4c3b1ab108ce8e3f98d265482c5e1eee.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/map/Concrete.jpg"
-dest_files=["res://.godot/imported/Concrete.jpg-4c3b1ab108ce8e3f98d265482c5e1eee.s3tc.ctex"]
+dest_files=["res://.godot/imported/Concrete.jpg-4c3b1ab108ce8e3f98d265482c5e1eee.s3tc.ctex", "res://.godot/imported/Concrete.jpg-4c3b1ab108ce8e3f98d265482c5e1eee.etc2.ctex"]
 
 [params]
 

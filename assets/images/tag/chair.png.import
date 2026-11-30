@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dgw8sssmfx3yo"
 path.s3tc="res://.godot/imported/chair.png-2b3cf1de4fd9f4f1f4ae315780fc289e.s3tc.ctex"
+path.etc2="res://.godot/imported/chair.png-2b3cf1de4fd9f4f1f4ae315780fc289e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/tag/chair.png"
-dest_files=["res://.godot/imported/chair.png-2b3cf1de4fd9f4f1f4ae315780fc289e.s3tc.ctex"]
+dest_files=["res://.godot/imported/chair.png-2b3cf1de4fd9f4f1f4ae315780fc289e.s3tc.ctex", "res://.godot/imported/chair.png-2b3cf1de4fd9f4f1f4ae315780fc289e.etc2.ctex"]
 
 [params]
 

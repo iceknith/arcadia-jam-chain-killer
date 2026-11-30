@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://5nkwvd7k31mr"
 path.s3tc="res://.godot/imported/tag1.png-3d92c214605aa0c106d0a6e7ee372b01.s3tc.ctex"
+path.etc2="res://.godot/imported/tag1.png-3d92c214605aa0c106d0a6e7ee372b01.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/tag/tag1.png"
-dest_files=["res://.godot/imported/tag1.png-3d92c214605aa0c106d0a6e7ee372b01.s3tc.ctex"]
+dest_files=["res://.godot/imported/tag1.png-3d92c214605aa0c106d0a6e7ee372b01.s3tc.ctex", "res://.godot/imported/tag1.png-3d92c214605aa0c106d0a6e7ee372b01.etc2.ctex"]
 
 [params]
 

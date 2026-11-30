@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cksan1pre0ye3"
 path.s3tc="res://.godot/imported/hook_0003.png-5207ac96b75de2d82f032e3f02a2c20f.s3tc.ctex"
+path.etc2="res://.godot/imported/hook_0003.png-5207ac96b75de2d82f032e3f02a2c20f.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/player/hook/hook_0003.png"
-dest_files=["res://.godot/imported/hook_0003.png-5207ac96b75de2d82f032e3f02a2c20f.s3tc.ctex"]
+dest_files=["res://.godot/imported/hook_0003.png-5207ac96b75de2d82f032e3f02a2c20f.s3tc.ctex", "res://.godot/imported/hook_0003.png-5207ac96b75de2d82f032e3f02a2c20f.etc2.ctex"]
 
 [params]
 

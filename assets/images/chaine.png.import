@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dm3j8ru7l057e"
 path.s3tc="res://.godot/imported/chaine.png-329332959171e92f0bc5c4f0ec2b2a57.s3tc.ctex"
+path.etc2="res://.godot/imported/chaine.png-329332959171e92f0bc5c4f0ec2b2a57.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/images/chaine.png"
-dest_files=["res://.godot/imported/chaine.png-329332959171e92f0bc5c4f0ec2b2a57.s3tc.ctex"]
+dest_files=["res://.godot/imported/chaine.png-329332959171e92f0bc5c4f0ec2b2a57.s3tc.ctex", "res://.godot/imported/chaine.png-329332959171e92f0bc5c4f0ec2b2a57.etc2.ctex"]
 
 [params]
 

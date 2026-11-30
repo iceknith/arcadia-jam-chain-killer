@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bq43ims6imdky"
 path.s3tc="res://.godot/imported/map_Concrete-3955.jpg_1.jpg-d19edadcd2675af2eda081f992585a6a.s3tc.ctex"
+path.etc2="res://.godot/imported/map_Concrete-3955.jpg_1.jpg-d19edadcd2675af2eda081f992585a6a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/3D/map_Concrete-3955.jpg_1.jpg"
-dest_files=["res://.godot/imported/map_Concrete-3955.jpg_1.jpg-d19edadcd2675af2eda081f992585a6a.s3tc.ctex"]
+dest_files=["res://.godot/imported/map_Concrete-3955.jpg_1.jpg-d19edadcd2675af2eda081f992585a6a.s3tc.ctex", "res://.godot/imported/map_Concrete-3955.jpg_1.jpg-d19edadcd2675af2eda081f992585a6a.etc2.ctex"]
 
 [params]
 
