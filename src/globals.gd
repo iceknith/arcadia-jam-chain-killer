@@ -12,7 +12,7 @@ signal startBossFight
 		sensitivity_change.emit(new_sensitivity)
 		sensitivity = new_sensitivity
 
-var enemies_killed:int = 0
+var enemies_killed:int = 5
 var damage_taken:float = 0
 var death:float = 0
 var time:float = 0
@@ -52,7 +52,7 @@ func score() -> int:
 	return scores.size()
 
 func validate_score(scoreInstance:ScoreInstance) -> bool:
-	return (int(damage_taken) < scoreInstance.damage_taken || scoreInstance.damage_taken < 0) &&\
+	return (int(damage_taken) <= scoreInstance.damage_taken || scoreInstance.damage_taken < 0) &&\
 		(death <= scoreInstance.death || scoreInstance.death < 0) &&\
 		(int(time)<= scoreInstance.time || scoreInstance.time < 0) &&\
 		enemies_killed >= scoreInstance.enemies_killed

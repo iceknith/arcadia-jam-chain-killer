@@ -29,6 +29,8 @@ func set_score() -> void:
 		else: %NextDeaths.modulate = Color.TRANSPARENT
 		if (scoreInstance.time >= 0): %NextTime.text = str(scoreInstance.time)
 		else: %NextTime.modulate = Color.TRANSPARENT
+	else:
+		%NextGradeContainer.hide()
 
 func animate() -> void:
 	var tween = create_tween()
